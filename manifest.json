@@ -1,0 +1,45 @@
+{
+  "schema_version": "0.3",
+  "challenge_id": "JSSC-2022-709",
+  "challenge_level": "L1",
+  "title": "A 4-uW Bandwidth/Power Scalable Delta-Sigma Modulator Based on Swing-Enhanced Floating Inverter Amplifiers",
+  "process": "GF180MCU 180nm CMOS (gf180mcu-ngspice46-v1)",
+  "simulator": "ngspice-46 (Analog Canvas WASM) + Python 3 calibrated 500k-pt co-simulation",
+  "local_only": true,
+  "deliverables": {
+    "design_report": "gallery-report/jssc-2022-709-report/report.md",
+    "design_report_copy": "REPORT.md",
+    "figures": [
+      "gallery-report/jssc-2022-709-report/assets/fig-00a-dut-schematic.png",
+      "gallery-report/jssc-2022-709-report/assets/fig-00b-sefia-core.png",
+      "gallery-report/jssc-2022-709-report/assets/fig-00c-fia-quantizer.png",
+      "gallery-report/jssc-2022-709-report/assets/fig-00d-clk-gen.png",
+      "gallery-report/jssc-2022-709-report/assets/fig-01-sefia-char.png",
+      "gallery-report/jssc-2022-709-report/assets/fig-02-closed-loop-180nm.png",
+      "gallery-report/jssc-2022-709-report/assets/fig-03-spectrum-500k.png",
+      "gallery-report/jssc-2022-709-report/assets/fig-04-amp-sweep-dr.png",
+      "gallery-report/jssc-2022-709-report/assets/fig-05-vdd-fs-scaling.png"
+    ],
+    "schematics_svg_local": [
+      "schematics/dut.svg",
+      "schematics/sefia_core.svg",
+      "schematics/fia_quantizer.svg",
+      "schematics/clk_gen.svg"
+    ],
+    "measurement_code": [
+      "scripts/p2_system_dsm.py",
+      "scripts/p2_coeff_opt.py",
+      "scripts/run_dsm_characterization.py"
+    ],
+    "metrics_json": "metrics.json",
+    "result_json": "result.json",
+    "replay_instructions": "REPLAY.md",
+    "analog_canvas_project": "JSSC-2022-709 SEFIA DSM (cells: dut, sefia_core, fia_quantizer, clk_gen, tg; 7 saved ngspice-46 testbenches)"
+  },
+  "excluded_from_public_release": [
+    ".oic/",
+    ".mcp.json",
+    "references/",
+    "sim_data/"
+  ]
+}

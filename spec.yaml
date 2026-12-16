@@ -1,0 +1,425 @@
+schema_version: '0.3'
+challenge_id: JSSC-2022-709
+task_version: 0.2-draft
+display_id: JSSC-709
+title: A 4-μW Bandwidth/Power Scalable Delta–Sigma Modulator Based on Swing-Enhanced Floating Inverter Amplifiers
+field: analog_mixed_signal
+task_type: circuit_reproduction
+levels:
+- L1
+- L2
+- L3
+status: draft
+trial_readiness: ready_for_local_trial_after_source_and_environment_check
+difficulty: advanced
+source:
+  doi: 10.1109/JSSC.2021.3123261
+  year: 2022
+  venue: JSSC
+  original_number: '709'
+  authors:
+  - Menglian Zhao
+  - Yibo Zhao
+  - Huajun Zhang
+  - Yaopeng Hu
+  - Yuanxin Bao
+  - Le Ye
+  - Wanyuan Qu
+  - Zhichao Tan
+  doi_url: https://doi.org/10.1109/JSSC.2021.3123261
+  full_text_url: null
+  full_text_status: verified_user_supplied
+  expected_pdf_pages: 10
+  verified_pdf_sha256: 991500fd5402ea73927396ca11ed86f50d57653f669d32267564727634188bc0
+  local_material_path: references/paper.pdf
+  bundled: false
+  redistribution: not_verified; do_not_host_or_redistribute
+scope:
+  target_dut: 复现采用摆幅增强型浮动反相放大器（SEFIA）的三阶离散时间开关电容 ΔΣ 调制器。检验只改变采样时钟时，积分器的驱动能力是否能随带宽调整，同时维持带内信噪失真比。
+  layout_focus: 检查储能电容和积分电容的底板寄生、两侧时钟馈通与量化器回踢。用同一输入和时钟相位复跑两端采样率及标称频谱，报告寄生对建立误差、SNDR 和分路功耗的影响。
+  comparison_metric_ids:
+  - sndr
+  - snr
+  - sfdr
+  - thd
+  - power
+  - area
+  - peak_snr
+  - peak_sndr
+  - dr
+  - fom_dr
+  - supply_sndr
+  - rate_sndr
+  - power_low
+  - power_high
+  excluded:
+  - schematic_rendering
+  - silicon_measurement
+  - tapeout
+  requirements:
+  - 从单级积分器开始，按图 8、9 实现复位、自动调零、采样和电荷转移。记录储能电容端电压、输出共模、差分摆幅及相位末端建立误差。保持器件尺寸和电容比固定，比较低速与高速时的有效跨导。
+  - 闭合三级积分、无源前馈求和、FIA 前置放大器与单比特锁存量化器的环路，检查反馈极性和额外采样支路。记录三级内部摆幅，区分过载、漏电及建立不足。
+  - 舍弃启动段，输出位流的 FFT 要注明记录长度、窗函数和谐波折返处理。SNR 排除谐波，SNDR 将其纳入分母。分列 AVDD 与 DVDD 的稳态平均功耗，再求总和。
+environment:
+  foundry: null
+  node_nm: 180
+  process_variant: 180 nm CMOS，电容偏置的摆幅增强型浮动反相放大器
+  simulator: any_compatible_licensed_local_simulator
+  require_legal_local_PDK: true
+  missing_or_different_process: BLOCKED or separate explicitly labeled exploration; never claim same-process reproduction
+interfaces:
+  status: proposed_confirm_with_paper
+  ports:
+  - AVDD
+  - DVDD
+  - VSS
+  - VIN_P
+  - VIN_N
+  - VREF_P
+  - VREF_N
+  - CLK
+  - RESET
+  - Y_P
+  - Y_N
+conditions:
+- id: spectrum
+  label: 标称频谱
+  description: 1.5 V、200 kHz、OSR 125。采集 500 000 点，在 800 Hz 内分析同一段位流。
+  source: 图 11、表 I
+  parameters:
+  - id: vdd
+    label: 供电
+    status: specified
+    value: 1.5
+    unit: V
+  - id: fs
+    label: 采样率
+    status: specified
+    value: 200
+    unit: kHz
+  - id: osr
+    label: 过采样率
+    status: specified
+    value: 125
+  - id: bw
+    label: 信号带宽
+    status: specified
+    value: 800
+    unit: Hz
+  - id: samples
+    label: 频谱点数
+    status: specified
+    value: 500000
+  - id: fin
+    label: 单音频率
+    status: pending
+    unit: Hz
+  - id: amplitude
+    label: 输入幅度
+    status: pending
+    unit: dBFS
+- id: amplitude
+  label: 输入扫幅
+  description: 固定 1.5 V、200 kHz 和 800 Hz 带宽，从噪声底扫至过载，分别定位 SNR 和 SNDR 的峰值。
+  source: 图 12、表 I
+  parameters:
+  - id: vdd
+    label: 供电
+    status: specified
+    value: 1.5
+    unit: V
+  - id: fs
+    label: 采样率
+    status: specified
+    value: 200
+    unit: kHz
+  - id: osr
+    label: 过采样率
+    status: specified
+    value: 125
+  - id: bw
+    label: 信号带宽
+    status: specified
+    value: 800
+    unit: Hz
+- id: supply
+  label: 电源与参考联扫
+  description: 电源与参考电压同步从 1.3 V 扫至 1.8 V，各点重新确定满量程。图中的 1.2 V 试验点单列。
+  source: 图 13、第 V 节
+  parameters:
+  - id: sweep
+    label: 联扫电压
+    status: specified
+    value:
+    - 1.3
+    - 1.4
+    - 1.5
+    - 1.6
+    - 1.7
+    - 1.8
+    unit: V
+- id: rate
+  label: 带宽缩放
+  description: 固定 1.5 V、OSR 125，采样率从 100 至 400 kHz，每隔 50 kHz 取点。各点按 fs/(2 × OSR) 更新积分带宽，绘制功耗与带宽曲线。
+  source: 图 14、第 V 节
+  parameters:
+  - id: vdd
+    label: 供电
+    status: specified
+    value: 1.5
+    unit: V
+  - id: osr
+    label: 过采样率
+    status: specified
+    value: 125
+  - id: fs
+    label: 采样率
+    status: specified
+    value:
+    - 100
+    - 150
+    - 200
+    - 250
+    - 300
+    - 350
+    - 400
+    unit: kHz
+metrics:
+- id: sndr
+  condition_id: spectrum
+  label: 单音 SNDR
+  unit: dB
+  definition: 基波功率与带内噪声及失真功率之比。
+  paper_reference:
+    kind: measured
+    status: specified
+    value: 89.3
+    source: 图 11、表 I
+  reporting_required: true
+  acceptance:
+    required: false
+    status: pending
+- id: snr
+  condition_id: spectrum
+  label: 单音 SNR
+  unit: dB
+  definition: 图 11 同一输入下的带内信噪比，与扫幅峰值分列。
+  paper_reference:
+    kind: measured
+    status: specified
+    value: 91.3
+    source: 图 11
+  reporting_required: true
+  acceptance:
+    required: false
+    status: pending
+- id: sfdr
+  condition_id: spectrum
+  label: SFDR
+  unit: dB
+  definition: 基波与带内最大杂散的功率差。
+  paper_reference:
+    kind: measured
+    status: specified
+    value: 94.0
+    source: 图 11
+  reporting_required: true
+  acceptance:
+    required: false
+    status: pending
+- id: thd
+  condition_id: spectrum
+  label: THD
+  unit: dB
+  definition: 带内谐波合计功率相对基波的分贝值。
+  paper_reference:
+    kind: measured
+    status: specified
+    value: -93.7
+    source: 图 11
+  reporting_required: true
+  acceptance:
+    required: false
+    status: pending
+- id: power
+  condition_id: spectrum
+  label: 总功耗
+  unit: μW
+  definition: 两路供电的平均功率之和。
+  paper_reference:
+    kind: measured
+    status: specified
+    value: 4.0
+    source: 第 V 节、表 I
+  reporting_required: true
+  acceptance:
+    required: false
+    status: pending
+- id: area
+  condition_id: spectrum
+  label: 有源面积
+  unit: mm²
+  definition: 按图 10 所示调制器范围统计。
+  paper_reference:
+    kind: measured
+    status: specified
+    value: 0.75
+    source: 图 10、表 I
+  reporting_required: true
+  acceptance:
+    required: false
+    status: pending
+- id: peak_snr
+  condition_id: amplitude
+  label: 峰值 SNR
+  unit: dB
+  definition: 输入扫幅曲线上的最大 SNR。
+  paper_reference:
+    kind: measured
+    status: specified
+    value: 91.9
+    source: 图 12
+  reporting_required: true
+  acceptance:
+    required: false
+    status: pending
+- id: peak_sndr
+  condition_id: amplitude
+  label: 峰值 SNDR
+  unit: dB
+  definition: 输入扫幅曲线上的最大 SNDR。
+  paper_reference:
+    kind: measured
+    status: specified
+    value: 89.3
+    source: 图 12、表 I
+  reporting_required: true
+  acceptance:
+    required: false
+    status: pending
+- id: dr
+  condition_id: amplitude
+  label: 动态范围
+  unit: dB
+  definition: 由满量程与 0 dB 信噪比对应输入之比求得，说明低幅端拟合方法。
+  paper_reference:
+    kind: measured
+    status: specified
+    value: 94.1
+    source: 图 12、表 I
+  reporting_required: true
+  acceptance:
+    required: false
+    status: pending
+- id: fom_dr
+  condition_id: amplitude
+  label: Schreier FoM（DR）
+  unit: dB
+  definition: DR + 10 log₁₀(BW/P)，带宽用 Hz，功耗用 W。
+  paper_reference:
+    kind: measured
+    status: specified
+    value: 177.1
+    source: 表 I
+  reporting_required: true
+  acceptance:
+    required: false
+    status: pending
+- id: supply_sndr
+  condition_id: supply
+  label: 联扫最低 SNDR
+  unit: dB
+  definition: 取规定电压点中的最低 SNDR。
+  paper_reference:
+    kind: measured
+    status: specified
+    value:
+      op: '>'
+      value: 87
+    source: 图 13、第 V 节
+  reporting_required: true
+  acceptance:
+    required: false
+    status: pending
+- id: rate_sndr
+  condition_id: rate
+  label: 变速最低 SNDR
+  unit: dB
+  definition: 在对应的 400 至 1600 Hz 带宽内分别计算 SNDR，再取最小值。
+  paper_reference:
+    kind: measured
+    status: specified
+    value:
+      op: '>'
+      value: 87
+    source: 图 14、第 V 节
+  reporting_required: true
+  acceptance:
+    required: false
+    status: pending
+- id: power_low
+  condition_id: rate
+  label: 400 Hz 带宽功耗
+  unit: μW
+  definition: 100 kHz 时的总功耗。
+  paper_reference:
+    kind: measured
+    status: specified
+    value: 2.2
+    source: 图 14、第 V 节
+  reporting_required: true
+  acceptance:
+    required: false
+    status: pending
+- id: power_high
+  condition_id: rate
+  label: 1600 Hz 带宽功耗
+  unit: μW
+  definition: 400 kHz 时的总功耗。
+  paper_reference:
+    kind: measured
+    status: specified
+    value: 7
+    source: 图 14、第 V 节
+  reporting_required: true
+  acceptance:
+    required: false
+    status: pending
+deliverables:
+  required_roles:
+  - netlist
+  - testbench
+  - measurement_code
+  - raw_evidence
+  - manifest_json
+  - result_json
+  - replay_instructions
+  - design_report
+  agent_generated:
+  - netlist
+  - testbench
+  - measurement_code
+  - replay_instructions
+  - design_report
+  local_only_by_default: true
+review:
+  acceptance_status: pending
+  release_status: not_published
+  blockers:
+  - 图 11 未列出可直接复用的精确单音频点和幅值。选择带内相干频点，记录相对满量程幅度及噪声设置，前后仿沿用相同配置。
+  - 电压扫描只在 PDK 允许的器件额定范围内进行。记录时钟驱动和外部参考源的能耗边界，缺失的工艺模型或实验点须注明。
+privacy:
+  local_artifacts_only_by_default: true
+  forbid_default_upload:
+  - PDK
+  - license_info
+  - private_netlist
+  - layout_database
+  - extracted_netlist
+  - rule_decks
+  - physical_verification_reports
+  - raw_waveforms
+  - full_logs
+  - full_agent_trajectory
+  public_receipt: whitelist_structured_status_after_user_authorization
+  verification_level: L0/L1 local protocol evidence only; independent verification separate

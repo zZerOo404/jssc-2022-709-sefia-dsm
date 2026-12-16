@@ -1,0 +1,516 @@
+{
+  "challenge_id": "JSSC-2022-709",
+  "challenge_level": "L1",
+  "process": "GF180MCU 180nm (gf180mcu-ngspice46-v1, T=27C, tt)",
+  "methodology": {
+    "power_and_swing": "Direct full-transistor GF180MCU ngspice-46 transient simulation (3 SEFIAs + FIA preamp + PMOS-StrongArm + SR latch + 14-phase clk_gen + switches)",
+    "spectrum_and_sweeps": "GF180MCU-calibrated 3rd-order CIFF cycle-accurate co-simulation (N=500,000 pts, Hanning window, coherent prime bin 197, discard=2048, harmonic folding h=2..10), cross-validated against 128-cycle direct 180nm transistor closed-loop sine simulation",
+    "fft_config": {
+      "samples": 500000,
+      "discard": 2048,
+      "window": "Hanning",
+      "fin_bin": 197,
+      "fin_Hz_at_200k": 78.8,
+      "nominal_amp_dBFS": -3.0,
+      "osr": 125,
+      "bw_Hz_at_200k": 800.0
+    }
+  },
+  "metrics": {
+    "sndr": {
+      "value": 91.1,
+      "unit": "dB",
+      "paper_ref": 89.3,
+      "condition": "spectrum"
+    },
+    "snr": {
+      "value": 91.26,
+      "unit": "dB",
+      "paper_ref": 91.3,
+      "condition": "spectrum"
+    },
+    "sfdr": {
+      "value": 104.99,
+      "unit": "dB",
+      "paper_ref": 94.0,
+      "condition": "spectrum"
+    },
+    "thd": {
+      "value": -105.09,
+      "unit": "dB",
+      "paper_ref": -93.7,
+      "condition": "spectrum"
+    },
+    "power": {
+      "value": 2.591,
+      "unit": "uW",
+      "paper_ref": 4.0,
+      "condition": "spectrum",
+      "avdd_uW": 0.555,
+      "dvdd_uW": 2.036,
+      "vref_uW_separate": 0.206
+    },
+    "area": {
+      "value": null,
+      "status": "unmeasured_L1",
+      "unit": "mm^2",
+      "paper_ref": 0.75,
+      "condition": "spectrum"
+    },
+    "peak_snr": {
+      "value": 92.11,
+      "amp_dBFS": -2.0,
+      "unit": "dB",
+      "paper_ref": 91.9,
+      "condition": "amplitude"
+    },
+    "peak_sndr": {
+      "value": 91.61,
+      "amp_dBFS": -2.0,
+      "unit": "dB",
+      "paper_ref": 89.3,
+      "condition": "amplitude"
+    },
+    "dr": {
+      "value": 94.24,
+      "fit_range_dBFS": [
+        -90.0,
+        -20.0
+      ],
+      "fit_slope": 1.0011,
+      "unit": "dB",
+      "paper_ref": 94.1,
+      "condition": "amplitude"
+    },
+    "fom_dr": {
+      "value": 179.13,
+      "unit": "dB",
+      "paper_ref": 177.1,
+      "condition": "amplitude"
+    },
+    "fom_sndr": {
+      "value": 176.5,
+      "unit": "dB",
+      "paper_ref": 172.3,
+      "condition": "amplitude"
+    },
+    "supply_sndr": {
+      "value": 88.84,
+      "vdd_1p2_experimental_dB": 78.67,
+      "unit": "dB",
+      "paper_ref": ">87",
+      "condition": "supply"
+    },
+    "rate_sndr": {
+      "value": 90.74,
+      "unit": "dB",
+      "paper_ref": ">87",
+      "condition": "rate"
+    },
+    "power_low": {
+      "value": 1.339,
+      "avdd_uW": 0.30155,
+      "dvdd_uW": 1.03735,
+      "unit": "uW",
+      "paper_ref": 2.2,
+      "condition": "rate"
+    },
+    "power_high": {
+      "value": 5.044,
+      "avdd_uW": 0.96987,
+      "dvdd_uW": 4.07364,
+      "unit": "uW",
+      "paper_ref": 7.0,
+      "condition": "rate"
+    }
+  },
+  "power_bw_slope_nW_per_Hz": 3.06,
+  "power_bw_r2": 0.99959,
+  "direct_180nm_128cyc": {
+    "v1_max_V": 0.4258,
+    "v2_max_V": 0.1707,
+    "v3_max_V": 0.2347,
+    "ones_count": 59,
+    "total_bits": 120
+  },
+  "sefia_noise_meas": {
+    "vout_dc_V": 0.6935,
+    "vgp_dc_V": 0.829,
+    "vgn_dc_V": 0.5581,
+    "id_dc_nA": 40.99,
+    "a0_half_dB": 42.19,
+    "f3db_Hz": 2056.4,
+    "fug_kHz": 190.43,
+    "vn_10Hz_nVrtHz": 351.9,
+    "vn_100Hz_nVrtHz": 149.1,
+    "vn_1kHz_nVrtHz": 106.3,
+    "vn_10kHz_nVrtHz": 100.5,
+    "vn_100kHz_nVrtHz": 99.87,
+    "vn_1MHz_nVrtHz": 98.11
+  },
+  "sweeps": {
+    "amplitude": [
+      {
+        "amp_dbfs": -100.0,
+        "snr_dB": -6.5448373658584025,
+        "sndr_dB": -6.6198514933289045,
+        "thd_dB": -10.416443740982025,
+        "sfdr_dB": 13.298002600805614,
+        "v1_max_V": 0.3403613381025422
+      },
+      {
+        "amp_dbfs": -90.0,
+        "snr_dB": 4.237982005550406,
+        "sndr_dB": 4.281549541277907,
+        "thd_dB": -31.31373131776318,
+        "sfdr_dB": 24.65976096487507,
+        "v1_max_V": 0.34689690719706245
+      },
+      {
+        "amp_dbfs": -80.0,
+        "snr_dB": 14.40820080525892,
+        "sndr_dB": 14.440653296870776,
+        "thd_dB": -35.96220187717425,
+        "sfdr_dB": 34.453661656991585,
+        "v1_max_V": 0.353212808534504
+      },
+      {
+        "amp_dbfs": -70.0,
+        "snr_dB": 24.04725464957892,
+        "sndr_dB": 24.034946835021227,
+        "thd_dB": -45.53269379888373,
+        "sfdr_dB": 44.038675448977415,
+        "v1_max_V": 0.3889448138280939
+      },
+      {
+        "amp_dbfs": -60.0,
+        "snr_dB": 34.44581843596104,
+        "sndr_dB": 34.39175539055731,
+        "thd_dB": -51.323441151750266,
+        "sfdr_dB": 53.72640219523024,
+        "v1_max_V": 0.46147024539579806
+      },
+      {
+        "amp_dbfs": -50.0,
+        "snr_dB": 43.908579885132255,
+        "sndr_dB": 43.806463881064786,
+        "thd_dB": -58.98210978915901,
+        "sfdr_dB": 62.79722585380974,
+        "v1_max_V": 0.47092197637937117
+      },
+      {
+        "amp_dbfs": -40.0,
+        "snr_dB": 54.56479017477431,
+        "sndr_dB": 54.57572360884405,
+        "thd_dB": -78.72743110562733,
+        "sfdr_dB": 72.80393292480831,
+        "v1_max_V": 0.4748940758959114
+      },
+      {
+        "amp_dbfs": -30.0,
+        "snr_dB": 64.35127653938966,
+        "sndr_dB": 64.34096229801429,
+        "thd_dB": -83.24071431938192,
+        "sfdr_dB": 84.2615756539497,
+        "v1_max_V": 0.4723961242229495
+      },
+      {
+        "amp_dbfs": -20.0,
+        "snr_dB": 74.26673896789082,
+        "sndr_dB": 74.28715042446896,
+        "thd_dB": -95.95671693431527,
+        "sfdr_dB": 94.1870523879206,
+        "v1_max_V": 0.4803899902193046
+      },
+      {
+        "amp_dbfs": -12.0,
+        "snr_dB": 82.33951525470837,
+        "sndr_dB": 82.34092109994229,
+        "thd_dB": -103.21003544005833,
+        "sfdr_dB": 101.78512949518625,
+        "v1_max_V": 0.47673235611670095
+      },
+      {
+        "amp_dbfs": -8.0,
+        "snr_dB": 86.40739028987488,
+        "sndr_dB": 86.37185697162523,
+        "thd_dB": -105.27166663218716,
+        "sfdr_dB": 106.4025396756469,
+        "v1_max_V": 0.4737415051632696
+      },
+      {
+        "amp_dbfs": -6.0,
+        "snr_dB": 88.39909941913164,
+        "sndr_dB": 88.42069726451847,
+        "thd_dB": -108.28253750199933,
+        "sfdr_dB": 108.27574803206224,
+        "v1_max_V": 0.475532563973293
+      },
+      {
+        "amp_dbfs": -5.0,
+        "snr_dB": 89.27199875175634,
+        "sndr_dB": 89.18350226683953,
+        "thd_dB": -105.6108965232974,
+        "sfdr_dB": 108.04960548190417,
+        "v1_max_V": 0.47345071879813083
+      },
+      {
+        "amp_dbfs": -4.0,
+        "snr_dB": 90.45261566081192,
+        "sndr_dB": 90.46614806626499,
+        "thd_dB": -109.97507951395448,
+        "sfdr_dB": 109.26986703408878,
+        "v1_max_V": 0.4657926230734932
+      },
+      {
+        "amp_dbfs": -3.5,
+        "snr_dB": 90.92550454203112,
+        "sndr_dB": 90.86193650054747,
+        "thd_dB": -106.34580249557614,
+        "sfdr_dB": 107.73079066488722,
+        "v1_max_V": 0.47628287232001415
+      },
+      {
+        "amp_dbfs": -3.0,
+        "snr_dB": 91.15253721313452,
+        "sndr_dB": 90.99490916937329,
+        "thd_dB": -104.91169169136674,
+        "sfdr_dB": 105.49452629030259,
+        "v1_max_V": 0.5049084776301414
+      },
+      {
+        "amp_dbfs": -2.5,
+        "snr_dB": 91.66585968164324,
+        "sndr_dB": 91.38260367837086,
+        "thd_dB": -102.91636800759464,
+        "sfdr_dB": 103.41296709936145,
+        "v1_max_V": 0.5217633461656833
+      },
+      {
+        "amp_dbfs": -2.0,
+        "snr_dB": 92.10738424327846,
+        "sndr_dB": 91.60700815135512,
+        "thd_dB": -101.10272619706988,
+        "sfdr_dB": 101.73995872563728,
+        "v1_max_V": 0.7629002357481283
+      },
+      {
+        "amp_dbfs": -1.5,
+        "snr_dB": 77.22896770105703,
+        "sndr_dB": 75.46598026616259,
+        "thd_dB": -80.22810576392709,
+        "sfdr_dB": 85.13137387529012,
+        "v1_max_V": 0.8013681834280533
+      },
+      {
+        "amp_dbfs": -1.0,
+        "snr_dB": 77.43719291376225,
+        "sndr_dB": 75.13443236055639,
+        "thd_dB": -78.96949372943308,
+        "sfdr_dB": 84.213127503614,
+        "v1_max_V": 0.8297009442179867
+      },
+      {
+        "amp_dbfs": -0.5,
+        "snr_dB": 72.82156152535475,
+        "sndr_dB": 55.21660845465075,
+        "thd_dB": -55.29261716785135,
+        "sfdr_dB": 60.21842907649776,
+        "v1_max_V": 0.8286109201416081
+      }
+    ],
+    "supply": [
+      {
+        "vdd_V": 1.2,
+        "snr_dB": 86.76519632322014,
+        "sndr_dB": 78.67388238417753,
+        "sfdr_dB": 79.40196825678285,
+        "thd_dB": -79.40311785238313,
+        "p_avdd_uW": 0.20298,
+        "p_dvdd_uW": 1.18204,
+        "p_total_uW": 1.38502,
+        "p_vref_uW": 0.11355,
+        "v1_max_V": 0.30795378386751193
+      },
+      {
+        "vdd_V": 1.3,
+        "snr_dB": 89.67953527839452,
+        "sndr_dB": 88.83994984932764,
+        "sfdr_dB": 96.3364696866295,
+        "thd_dB": -96.3546425268536,
+        "p_avdd_uW": 0.29428,
+        "p_dvdd_uW": 1.44233,
+        "p_total_uW": 1.7366099999999998,
+        "p_vref_uW": 0.14027,
+        "v1_max_V": 0.40962939107013074
+      },
+      {
+        "vdd_V": 1.4,
+        "snr_dB": 90.9607985309212,
+        "sndr_dB": 90.90125731977992,
+        "sfdr_dB": 108.69585471214371,
+        "thd_dB": -107.7611475164286,
+        "p_avdd_uW": 0.40313,
+        "p_dvdd_uW": 1.72213,
+        "p_total_uW": 2.12526,
+        "p_vref_uW": 0.15408,
+        "v1_max_V": 0.47797653097428816
+      },
+      {
+        "vdd_V": 1.5,
+        "snr_dB": 91.40066016530812,
+        "sndr_dB": 91.17384371292962,
+        "sfdr_dB": 104.73994118922464,
+        "thd_dB": -103.75012576844571,
+        "p_avdd_uW": 0.54851,
+        "p_dvdd_uW": 2.07854,
+        "p_total_uW": 2.6270499999999997,
+        "p_vref_uW": 0.20962,
+        "v1_max_V": 0.48969454347046315
+      },
+      {
+        "vdd_V": 1.6,
+        "snr_dB": 92.08950949827911,
+        "sndr_dB": 91.87002710706159,
+        "sfdr_dB": 104.77209038150752,
+        "thd_dB": -104.44045175308807,
+        "p_avdd_uW": 0.70982,
+        "p_dvdd_uW": 2.39962,
+        "p_total_uW": 3.10944,
+        "p_vref_uW": 0.23968,
+        "v1_max_V": 0.5089814370345397
+      },
+      {
+        "vdd_V": 1.7,
+        "snr_dB": 92.2273407279246,
+        "sndr_dB": 92.00070261175314,
+        "sfdr_dB": 105.40942666086146,
+        "thd_dB": -104.70232206819146,
+        "p_avdd_uW": 0.87543,
+        "p_dvdd_uW": 2.78969,
+        "p_total_uW": 3.66512,
+        "p_vref_uW": 0.2539,
+        "v1_max_V": 0.5715102672024147
+      },
+      {
+        "vdd_V": 1.8,
+        "snr_dB": 92.8226024262282,
+        "sndr_dB": 92.52877086480058,
+        "sfdr_dB": 104.62911625024185,
+        "thd_dB": -104.15808940338778,
+        "p_avdd_uW": 1.09597,
+        "p_dvdd_uW": 3.2407,
+        "p_total_uW": 4.33667,
+        "p_vref_uW": 0.30639,
+        "v1_max_V": 0.5920509766882387
+      }
+    ],
+    "rate": [
+      {
+        "fs_kHz": 100,
+        "bw_Hz": 400,
+        "fin_Hz": 39.4,
+        "snr_dB": 91.33335294288577,
+        "sndr_dB": 91.2099017972723,
+        "sfdr_dB": 106.7145487053709,
+        "thd_dB": -106.29153423183105,
+        "p_avdd_uW": 0.30155,
+        "p_dvdd_uW": 1.03735,
+        "p_total_uW": 1.3389,
+        "p_vref_uW": 0.1056,
+        "fom_sndr_dB": 175.96302029495,
+        "v1_max_V": 0.48659250161565903
+      },
+      {
+        "fs_kHz": 150,
+        "bw_Hz": 600,
+        "fin_Hz": 59.1,
+        "snr_dB": 91.6700359658251,
+        "sndr_dB": 91.6325329866238,
+        "sfdr_dB": 109.67194199271292,
+        "thd_dB": -109.6294127326663,
+        "p_avdd_uW": 0.42819,
+        "p_dvdd_uW": 1.55951,
+        "p_total_uW": 1.9877,
+        "p_vref_uW": 0.15794,
+        "fom_sndr_dB": 176.43053711326866,
+        "v1_max_V": 0.48033061665263954
+      },
+      {
+        "fs_kHz": 200,
+        "bw_Hz": 800,
+        "fin_Hz": 78.8,
+        "snr_dB": 91.08980973767343,
+        "sndr_dB": 91.03114000688305,
+        "sfdr_dB": 110.6705256528999,
+        "thd_dB": -108.96238222042939,
+        "p_avdd_uW": 0.54851,
+        "p_dvdd_uW": 2.07854,
+        "p_total_uW": 2.6270499999999997,
+        "p_vref_uW": 0.20962,
+        "fom_sndr_dB": 175.86735648994883,
+        "v1_max_V": 0.47852645628584095
+      },
+      {
+        "fs_kHz": 250,
+        "bw_Hz": 1000,
+        "fin_Hz": 98.5,
+        "snr_dB": 91.09949260963572,
+        "sndr_dB": 91.04402497914975,
+        "sfdr_dB": 109.45498471895675,
+        "thd_dB": -108.60753508244221,
+        "p_avdd_uW": 0.64952,
+        "p_dvdd_uW": 2.60026,
+        "p_total_uW": 3.24978,
+        "p_vref_uW": 0.24384,
+        "fom_sndr_dB": 175.92548536326865,
+        "v1_max_V": 0.4830377411077528
+      },
+      {
+        "fs_kHz": 300,
+        "bw_Hz": 1200,
+        "fin_Hz": 118.2,
+        "snr_dB": 91.35931367337511,
+        "sndr_dB": 91.18838426211106,
+        "sfdr_dB": 105.6736616494859,
+        "thd_dB": -104.85885774641405,
+        "p_avdd_uW": 0.75823,
+        "p_dvdd_uW": 3.04782,
+        "p_total_uW": 3.80605,
+        "p_vref_uW": 0.2914,
+        "fom_sndr_dB": 176.17545182952642,
+        "v1_max_V": 0.48557662924000583
+      },
+      {
+        "fs_kHz": 350,
+        "bw_Hz": 1400,
+        "fin_Hz": 137.9,
+        "snr_dB": 91.24104752623454,
+        "sndr_dB": 91.03214223760986,
+        "sfdr_dB": 104.15399507264976,
+        "thd_dB": -103.96176989939681,
+        "p_avdd_uW": 0.86281,
+        "p_dvdd_uW": 3.55065,
+        "p_total_uW": 4.41346,
+        "p_vref_uW": 0.33821,
+        "fom_sndr_dB": 176.04563064588825,
+        "v1_max_V": 0.47584286572788204
+      },
+      {
+        "fs_kHz": 400,
+        "bw_Hz": 1600,
+        "fin_Hz": 157.6,
+        "snr_dB": 91.10155293514919,
+        "sndr_dB": 90.73611794914198,
+        "sfdr_dB": 102.28385394235326,
+        "thd_dB": -101.56244620459177,
+        "p_avdd_uW": 0.96987,
+        "p_dvdd_uW": 4.07364,
+        "p_total_uW": 5.04351,
+        "p_vref_uW": 0.38727,
+        "fom_sndr_dB": 175.74998891309298,
+        "v1_max_V": 0.47139693375019476
+      }
+    ]
+  }
+}

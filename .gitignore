@@ -1,0 +1,27 @@
+# OpenIC local state, agent skills & credentials (NEVER commit)
+.oic/
+.mcp.json
+.agents/
+TASK.md
+
+# Lawfully obtained copyrighted reference PDF (NEVER redistribute)
+references/
+
+# Local preview duplicates (report assets already include fig-00a..00d)
+schematics/preview_*.png
+
+# Local EDA / PDK / raw simulation databases (NEVER commit publicly)
+sim_data/
+sim_raw/
+*.raw/
+*.psf/
+*.tr0
+*.ac0
+*.sw0
+*.mt0
+*.lis
+*.log
+*.ic0
+*.pa0
+*.st0
+servers.yml
